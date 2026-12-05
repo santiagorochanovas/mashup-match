@@ -399,6 +399,15 @@ async function loadSongs() {
   populateLabSelectors();
   if (currentView === 'lab') renderMashupLab();
 }
+let detectorReference = null;
+function tempoVariants(bpm, equivalent) { return equivalent ? [bpm,bpm*2,bpm/2] : [bpm]; }
+function nearestTempo(bpm, target, equivalent) { return tempoVariants(bpm,equivalent).sort((a,b)=>Math.abs(a-target)-Math.abs(b-target))[0]; }
+function detectorCatalogSearch(key, mode, bpm, tolerance, equiv) {
+  detectorReference = {key,bpm};
+  els.search.value=''; els.bpmMin.value=Math.max(30,bpm-tolerance); els.bpmMax.value=Math.min(300,bpm+tolerance);
+  $('bpmEquiv').checked=equiv; els.sort.value='compatibility';
+  useHarmonicSearch(key,mode);
+}
 function filteredSongs() {
   const q = els.search.value.trim().toLowerCase();
   const key = els.keyFilter.value;
@@ -409,8 +418,10 @@ function filteredSongs() {
     const haystack = [song.title, song.artist, song.version, song.album, song.year, song.bpm, song.camelot_key, keyName(song.camelot_key)].join(' ').toLowerCase();
     if (q && !haystack.includes(q)) return false;
     if (key && !acceptedKeys.has(song.camelot_key)) return false;
-    if (!Number.isNaN(min) && Number(song.bpm) < min) return false;
-    if (!Number.isNaN(max) && Number(song.bpm) > max) return false;
+    if (!Number.isNaN(min) || !Number.isNaN(max)) {
+      const bpm=Number(song.bpm);
+      if (!(bpm>0) || !tempoVariants(bpm,$('bpmEquiv').checked).some(v=>(Number.isNaN(min)||v>=min)&&(Number.isNaN(max)||v<=max))) return false;
+    }
     return true;
   });
   const sort = els.sort.value;
@@ -422,6 +433,11 @@ function filteredSongs() {
       const bTime = new Date(b.created_at || 0).getTime() || 0;
       const delta = sort === 'newest' ? bTime - aTime : aTime - bTime;
       return delta || String(a.id || '').localeCompare(String(b.id || ''));
+    }
+    if (sort === 'compatibility') {
+      const ref=detectorReference?.bpm || (Number.isFinite(min)&&Number.isFinite(max)?(min+max)/2:null);
+      const score=song=>{const h=key?harmonicRelation(key,song.camelot_key).score:0; const v=Number(song.bpm); return h-(ref&&v>0?Math.abs(nearestTempo(v,ref,$('bpmEquiv').checked)-ref)*1.5:0);};
+      return score(b)-score(a)||String(a.id).localeCompare(String(b.id));
     }
     if (sort === 'bpm') return Number(a.bpm) - Number(b.bpm);
     if (sort === 'year') return Number(b.year || 0) - Number(a.year || 0);
@@ -850,6 +866,7 @@ function render() {
         <div class="badges">
           <span class="badge">${Number(song.bpm).toFixed(Number(song.bpm) % 1 ? 1 : 0)} BPM</span>
           <span class="badge key">${escapeHtml(keyName(song.camelot_key))} · ${escapeHtml(song.camelot_key)}</span>
+          ${els.sort.value==='compatibility'&&detectorReference&&Number(song.bpm)>0 ? `<span class="badge">${(()=>{const v=nearestTempo(Number(song.bpm),detectorReference.bpm,$('bpmEquiv').checked);const pct=(detectorReference.bpm/v-1)*100;return (v!==Number(song.bpm)?(v>Number(song.bpm)?'×2 · ':'÷2 · '):'')+(pct>=0?'+':'')+pct.toFixed(1)+'% tempo';})()}</span>`:''}
           ${song.version ? `<span class="badge">${escapeHtml(song.version)}</span>` : ''}
           ${song.year ? `<span class="badge">${song.year}</span>` : ''}
         </div>
@@ -1457,7 +1474,9 @@ els.keyFilter.addEventListener('change', () => {
 });
 els.keyMode.addEventListener('change', resetPageAndRender);
 
+$('bpmEquiv').addEventListener('change',resetPageAndRender);
 els.clearFilters.addEventListener('click', () => {
+  $('bpmEquiv').checked=false; detectorReference=null;
   els.search.value=''; els.keyFilter.value=''; els.keyMode.value='exact'; els.keyMode.disabled=true;
   els.bpmMin.value=''; els.bpmMax.value=''; els.sort.value='newest'; resetPageAndRender();
 });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mashup Match</title>
   <meta name="description" content="Buscador público de canciones por tonalidad y BPM pensado para mashups." />
-  <link rel="stylesheet" href="styles.css?v=2.1" />
+  <link rel="stylesheet" href="styles.css?v=2.2" />
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +17,7 @@
         <button id="catalogTab" class="view-tab active" type="button" aria-selected="true">♫ Catálogo</button>
         <button id="explorerTab" class="view-tab" type="button" aria-selected="false">◎ Explorador armónico</button>
         <button id="labTab" class="view-tab" type="button" aria-selected="false">⚗ Mashup Lab</button>
-        <button id="detectorTab" class="view-tab" type="button" aria-selected="false">♫ Detector de tonalidad</button>
+        <button id="detectorTab" class="view-tab" type="button" aria-selected="false">♫ Detector de tono y BPM</button>
       </nav>
       <div class="catalog-freshness"><span id="catalogTotal">Catálogo</span><span id="catalogUpdated">Fecha de incorporación no disponible</span></div>
     </div>
@@ -65,11 +65,13 @@
             <option value="title">Título</option>
             <option value="artist">Artista</option>
             <option value="bpm">BPM</option>
+            <option value="compatibility">Compatibilidad tonal y BPM</option>
             <option value="year">Año</option>
           </select>
         </div>
       </div>
       <div class="filter-actions">
+        <label class="tempo-equivalence"><input id="bpmEquiv" type="checkbox" /> Incluir mitad y doble de BPM</label>
         <button id="clearFilters" class="ghost">Limpiar filtros</button>
         <span id="resultCount" class="muted"></span>
       </div>
@@ -223,14 +225,14 @@
     </section>
 
     <section id="detectorView" class="panel view-section hidden">
-      <p class="eyebrow">ANÁLISIS DE AUDIO</p><h2>Detector de tonalidad</h2>
+      <p class="eyebrow">ANÁLISIS DE AUDIO</p><h2>Detector de tonalidad y BPM</h2>
       <p class="muted">Elegí una canción aunque no exista en el catálogo. El audio se analiza en tu dispositivo y no se guarda ni se envía a Supabase.</p>
       <label class="detector-drop" id="detectorDrop" for="detectorFile">♫ Arrastrá un archivo de audio o hacé clic para elegirlo<input id="detectorFile" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" /></label>
       <p id="detectorFilename" class="muted">Ningún archivo seleccionado</p>
-      <button id="detectorRun" type="button" disabled>Analizar tonalidad</button>
+      <button id="detectorRun" type="button" disabled>Analizar audio</button>
       <p id="detectorStatus" role="status" aria-live="polite"></p>
       <div id="detectorResult" class="hidden" aria-live="polite"></div>
-      <p class="muted">Estimación experimental por perfiles cromáticos. Las relativas mayor/menor y los cambios de tonalidad pueden generar ambigüedad. Comprobá de oído antes de guardar.</p>
+      <p class="muted">Estimación experimental por perfiles cromáticos, segmentos y pulsos. No utiliza un modelo neuronal. Las relativas mayor/menor y los cambios de tonalidad pueden generar ambigüedad. Comprobá de oído antes de guardar.</p>
     </section>
   </main>
 
@@ -248,7 +250,7 @@
   <script src="config.js"></script>
   <script src="support-config.js"></script>
   <script src="donations.js?v=1.6"></script>
-  <script src="app.js?v=2.1"></script>
-  <script src="detector.js?v=2.1"></script>
+  <script src="app.js?v=2.2"></script>
+  <script src="detector.js?v=2.2"></script>
 </body>
 </html>

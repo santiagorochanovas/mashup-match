@@ -1,6 +1,10 @@
-# Mashup Match 2.1
-Reemplazá index.html, styles.css y app.js en el repositorio. Agregá detector.js y detector-worker.js al mismo directorio. Conservá config.js, support-config.js y donations.js. No hay migración SQL ni cambios en el administrador privado.
+# Mashup Match V2.2 — análisis tonal y tempo
+Reemplazar index.html, app.js, styles.css, detector.js y detector-worker.js en GitHub. README opcional. Conservar config.js, support-config.js, donations.js, Supabase y Admin Local.
 
-La fecha indica la incorporación más reciente (created_at), en horario de Uruguay; no registra ediciones o eliminaciones como eventos independientes. Se recalcula al cargar el catálogo. El detector público no modifica datos; permite copiar tono/Camelot o buscar canciones compatibles. Analiza localmente mediante FFT y perfiles cromáticos, no usa el modelo neuronal de BPMKeys. No ofrece BPM ni confianza calibrada. Límite 150 MB y 10 minutos centrales. Formatos según el navegador. Probá con canciones conocidas antes de usar sus resultados como datos definitivos.
+- Estimación local de BPM por autocorrelación de pulsos; ajuste manual y mitad/doble.
+- Motor tonal V2.1 más análisis de hasta seis segmentos y combinación de puntuaciones. No es una IA neuronal ni una probabilidad calibrada.
+- Tonalidad editable, acorde de referencia, alternativas, coincidencia por segmentos.
+- Búsqueda tonal con tolerancia de BPM (±10 por defecto), equivalencias opcionales y orden heurístico por compatibilidad. El porcentaje en tarjetas es el ajuste de tempo hacia la referencia, tomando equivalencias cuando corresponda.
+- Se mantiene el contador y la fecha de última incorporación.
 
-Verificación: sintaxis JavaScript y prueba sintética del motor; no se ha probado con la instancia real de Supabase ni en un navegador conectado.
+MusicalKeyCNN no incluido: no se pudieron obtener y verificar pesos y preprocesamiento en este entorno. No se garantiza mayor precisión que V2.1. Los cambios tonales y BPM se estiman, deben verificarse de oído. El análisis sigue limitado a los diez minutos centrales para archivos largos. No se envía audio a servidores. Pruebas locales de sintaxis y audio sintético; no probado en navegador con Supabase real.
