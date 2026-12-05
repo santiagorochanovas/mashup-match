@@ -1,20 +1,6 @@
-# Mashup Match V2.1 · Tempo inteligente
+# Mashup Match 2.1
+Reemplazá index.html, styles.css y app.js en el repositorio. Agregá detector.js y detector-worker.js al mismo directorio. Conservá config.js, support-config.js y donations.js. No hay migración SQL ni cambios en el administrador privado.
 
-Esta actualización mejora el filtro de BPM del catálogo.
+La fecha indica la incorporación más reciente (created_at), en horario de Uruguay; no registra ediciones o eliminaciones como eventos independientes. Se recalcula al cargar el catálogo. El detector público no modifica datos; permite copiar tono/Camelot o buscar canciones compatibles. Analiza localmente mediante FFT y perfiles cromáticos, no usa el modelo neuronal de BPMKeys. No ofrece BPM ni confianza calibrada. Límite 150 MB y 10 minutos centrales. Formatos según el navegador. Probá con canciones conocidas antes de usar sus resultados como datos definitivos.
 
-## Nuevo: equivalencia half-time / double-time
-El filtro **Equivalencia BPM** viene activado por defecto.
-
-Ejemplos:
-- Buscar 70–80 BPM también incluye 140–160 BPM porque 140/2=70 y 160/2=80.
-- Buscar 140–160 BPM también incluye 70–80 BPM porque 70×2=140 y 80×2=160.
-- Si una canción entra sólo mediante equivalencia, su tarjeta muestra `↔ XX BPM equiv.`.
-- Podés cambiar a **Solo BPM exacto** para recuperar el comportamiento anterior.
-
-## Actualizar GitHub
-Reemplazá únicamente:
-- `index.html`
-- `app.js`
-- `styles.css`
-
-No hace falta tocar Supabase, Admin Local, MusicBrainz, `config.js`, `support-config.js` ni `donations.js`.
+Verificación: sintaxis JavaScript y prueba sintética del motor; no se ha probado con la instancia real de Supabase ni en un navegador conectado.

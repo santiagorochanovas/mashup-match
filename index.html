@@ -17,7 +17,9 @@
         <button id="catalogTab" class="view-tab active" type="button" aria-selected="true">♫ Catálogo</button>
         <button id="explorerTab" class="view-tab" type="button" aria-selected="false">◎ Explorador armónico</button>
         <button id="labTab" class="view-tab" type="button" aria-selected="false">⚗ Mashup Lab</button>
+        <button id="detectorTab" class="view-tab" type="button" aria-selected="false">♫ Detector de tonalidad</button>
       </nav>
+      <div class="catalog-freshness"><span id="catalogTotal">Catálogo</span><span id="catalogUpdated">Fecha de incorporación no disponible</span></div>
     </div>
     <div class="topbar-actions">
       <a id="donateHeader" class="support-pill hidden" href="#" target="_blank" rel="noopener noreferrer" aria-label="Apoyar voluntariamente a Mashup Match">☕ Apoyar el proyecto</a>
@@ -54,13 +56,6 @@
         <div>
           <label for="bpmMax">BPM máx.</label>
           <input id="bpmMax" type="number" min="30" max="300" placeholder="Ej. 130" />
-        </div>
-        <div>
-          <label for="bpmMode">Equivalencia BPM</label>
-          <select id="bpmMode">
-            <option value="halfdouble" selected>Incluir half / double-time</option>
-            <option value="exact">Solo BPM exacto</option>
-          </select>
         </div>
         <div>
           <label for="sort">Ordenar</label>
@@ -227,6 +222,16 @@
       </div>
     </section>
 
+    <section id="detectorView" class="panel view-section hidden">
+      <p class="eyebrow">ANÁLISIS DE AUDIO</p><h2>Detector de tonalidad</h2>
+      <p class="muted">Elegí una canción aunque no exista en el catálogo. El audio se analiza en tu dispositivo y no se guarda ni se envía a Supabase.</p>
+      <label class="detector-drop" id="detectorDrop" for="detectorFile">♫ Arrastrá un archivo de audio o hacé clic para elegirlo<input id="detectorFile" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" /></label>
+      <p id="detectorFilename" class="muted">Ningún archivo seleccionado</p>
+      <button id="detectorRun" type="button" disabled>Analizar tonalidad</button>
+      <p id="detectorStatus" role="status" aria-live="polite"></p>
+      <div id="detectorResult" class="hidden" aria-live="polite"></div>
+      <p class="muted">Estimación experimental por perfiles cromáticos. Las relativas mayor/menor y los cambios de tonalidad pueden generar ambigüedad. Comprobá de oído antes de guardar.</p>
+    </section>
   </main>
 
   <footer id="supportFooter" class="site-footer hidden">
@@ -244,5 +249,6 @@
   <script src="support-config.js"></script>
   <script src="donations.js?v=1.6"></script>
   <script src="app.js?v=2.1"></script>
+  <script src="detector.js?v=2.1"></script>
 </body>
 </html>
